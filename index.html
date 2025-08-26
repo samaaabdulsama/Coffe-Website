@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Coffee House | Online Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" />
+  <style>
+    :root{
+      --text:#f2ede6;
+      --muted:#ddd;
+      --brand:#c8a07a;
+      --brand-dark:#b8875e;
+      --card:#1a1816;
+      --shadow: 0 10px 25px rgba(0,0,0,.25);
+    }
+    *{box-sizing:border-box; margin:0; padding:0}
+    body{font-family:"Cairo", system-ui, sans-serif; color:var(--text); line-height:1.5;}
+    a{color:inherit; text-decoration:none}
+    .container{width:min(1200px, 92%); margin:auto}
+
+    /* Header */
+    header{position:sticky; top:0; background:rgba(15,14,12,.85); backdrop-filter:blur(6px); padding:14px 0; z-index:100; display:flex; justify-content:space-between; align-items:center}
+    .brand{display:flex; align-items:center; gap:10px; font-weight:800}
+    .nav-actions{display:flex; align-items:center; gap:10px}
+    .btn{display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border-radius:14px; border:1px solid rgba(255,255,255,.08); background:#161411; cursor:pointer; transition:.2s}
+    .btn:hover{transform:translateY(-1px); background:#1b1916}
+    .btn-primary{background:var(--brand-dark); color:#111; border:none}
+    .btn-ghost{background:transparent}
+
+    /* Sections */
+    section{padding:80px 20px; text-align:center; background-size:cover; background-position:center; background-repeat:no-repeat; color:white}
+    #hero{background-image:url(image/background\ .jpg)}
+    #products{background-image:url('images/products-bg.jpg')}
+    #about{background-image:url('images/about-bg.jpg')}
+    #contact{background-image:url('images/contact-bg.jpg')}
+
+    /* Hero */
+    #hero h1{font-size:clamp(28px,4vw,46px); margin-bottom:16px}
+    #hero p{margin-bottom:20px; color:var(--muted)}
+
+    /* Products grid */
+    .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px}
+    .card{background:var(--card); border-radius:18px; overflow:hidden; padding:16px; box-shadow:var(--shadow); display:flex; flex-direction:column; align-items:center}
+    .card h3{margin-bottom:8px}
+    .card p{font-size:14px; margin-bottom:12px; color:var(--muted)}
+    .price{font-weight:800; margin-bottom:12px}
+
+
+    /* Footer */
+    footer{padding:30px 20px; border-top:1px solid rgba(255,255,255,.1); text-align:center; color:var(--muted)}
+
+    @media (max-width:768px){
+      section{padding:60px 16px}
+    }
+
+
+      
+<style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f4f1ee;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      padding: 40px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 20px;
+      text-align: center;
+    }
+
+    .card-content h3 {
+      margin: 10px 0;
+      color: #4b2e2e;
+    }
+
+    .card-content p {
+      font-size: 0.95rem;
+      color: #555;
+    }
+
+    .price {
+      font-weight: bold;
+      color: #6b4f4f;
+      margin: 10px 0;
+      display: block;
+    }
+
+    .options {
+      margin-top: 10px;
+      padding: 10px;
+      background: #f9f5f2;
+      border-radius: 10px;
+    }
+
+    .options label {
+      font-size: 0.9rem;
+      color: #333;
+    }
+
+    .options select {
+      margin-left: 5px;
+      padding: 4px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    .options button {
+      margin-top: 10px;
+      background: #4b2e2e;
+      color: #fff;
+      border: none;
+      padding: 6px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .options button:hover {
+      background: #6b4f4f;
+    }
+
+    .result {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      color: #4b2e2e;
+      font-weight: bold;
+    }
+
+    /* Responsive */
+    @media (min-width: 992px) {
+      .container {
+        grid-template-columns: repeat(3, 1fr); /* دا يخلي كل صف 3 كروت متساويين */
+      }
+    }
+  </style>
+  </style>
+</head>
+<body>
+  <header>
+    <a href="#" class="brand">Coffee House</a>
+    <div class="nav-actions">
+      <button class="btn btn-ghost" id="contactEmail"><i class="fa-solid fa-envelope"></i></button>
+      <a href="https://wa.me/201021956123" target="_blank" class="btn btn-ghost"><i class="fab fa-whatsapp"></i></a>
+      <button class="btn btn-ghost" id="openCart"><i class="fa-solid fa-bag-shopping"></i></button>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero">
+      <div class="container">
+        <h1>Specialty Coffee Delivered Fresh</h1>
+       
+
+      </div>
+    </section>
+
+    <section id="products">
+  <div class="container">
+    <!-- كارت 1 -->
+    <div class="card">
+      <img src="image/card3.jpg" alt="Latte">
+      <div class="card-content">
+        <h3>Latte</h3>
+        <p>Rich espresso with creamy steamed milk.</p>
+        <span class="price">$4.50</span>
+        <div class="options">
+          <label>Sugar:
+            <select class="sugar">
+              <option>No sugar</option>
+              <option>1 spoon</option>
+              <option>2 spoons</option>
+            </select>
+          </label><br><br>
+          <label>Milk:
+            <select class="milk">
+              <option>No milk</option>
+              <option>Low-fat</option>
+              <option>Full cream</option>
+            </select>
+          </label><br><br>
+          <button onclick="submitOptions(this)">Confirm</button>
+          <p class="result"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- باقي الكروت -->
+    <div class="card">
+      <img src="image/card1.jpg" alt="Espresso">
+      <div class="card-content">
+        <h3>Espresso</h3>
+        <p>Strong and bold coffee shot.</p>
+        <span class="price">$3.00</span>
+        <div class="options">
+          <label>Sugar:
+            <select class="sugar">
+              <option>No sugar</option>
+              <option>1 spoon</option>
+              <option>2 spoons</option>
+            </select>
+          </label><br><br>
+          <label>Milk:
+            <select class="milk">
+              <option>No milk</option>
+              <option>Low-fat</option>
+              <option>Full cream</option>
+            </select>
+          </label><br><br>
+          <button onclick="submitOptions(this)">Confirm</button>
+          <p class="result"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="image/card2.jpg" alt="Cappuccino">
+      <div class="card-content">
+        <h3>Cappuccino</h3>
+        <p>Espresso with steamed milk foam.</p>
+        <span class="price">$4.00</span>
+        <div class="options">
+          <label>Sugar:
+            <select class="sugar">
+              <option>No sugar</option>
+              <option>1 spoon</option>
+              <option>2 spoons</option>
+            </select>
+          </label><br><br>
+          <label>Milk:
+            <select class="milk">
+              <option>No milk</option>
+              <option>Low-fat</option>
+              <option>Full cream</option>
+            </select>
+          </label><br><br>
+          <button onclick="submitOptions(this)">Confirm</button>
+          <p class="result"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="image/top-view-cup-cappuccino-with-cookies-book-table.jpg" alt="Mocha">
+      <div class="card-content">
+        <h3>Mocha</h3>
+        <p>Chocolate flavored coffee with milk.</p>
+        <span class="price">$4.80</span>
+        <div class="options">
+          <label>Sugar:
+            <select class="sugar">
+              <option>No sugar</option>
+              <option>1 spoon</option>
+              <option>2 spoons</option>
+            </select>
+          </label><br><br>
+          <label>Milk:
+            <select class="milk">
+              <option>No milk</option>
+              <option>Low-fat</option>
+              <option>Full cream</option>
+            </select>
+          </label><br><br>
+          <button onclick="submitOptions(this)">Confirm</button>
+          <p class="result"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="image/pexels-chevanon-302896.jpg" alt="Americano">
+      <div class="card-content">
+        <h3>Americano</h3>
+        <p>Smooth espresso with hot water.</p>
+        <span class="price">$3.50</span>
+        <div class="options">
+          <label>Sugar:
+            <select class="sugar">
+              <option>No sugar</option>
+              <option>1 spoon</option>
+              <option>2 spoons</option>
+            </select>
+          </label><br><br>
+          <label>Milk:
+            <select class="milk">
+              <option>No milk</option>
+              <option>Low-fat</option>
+              <option>Full cream</option>
+            </select>
+          </label><br><br>
+          <button onclick="submitOptions(this)">Confirm</button>
+          <p class="result"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="image/mehmet-talha-onuk-MBeY2m00Ybc-unsplash.jpg" alt="Macchiato">
+      <div class="card-content">
+        <h3>Macchiato</h3>
+        <p>Espresso marked with foam.</p>
+        <span class="price">$3.80</span>
+        <div class="options">
+          <label>Sugar:
+            <select class="sugar">
+              <option>No sugar</option>
+              <option>1 spoon</option>
+              <option>2 spoons</option>
+            </select>
+          </label><br><br>
+          <label>Milk:
+            <select class="milk">
+              <option>No milk</option>
+              <option>Low-fat</option>
+              <option>Full cream</option>
+            </select>
+          </label><br><br>
+          <button onclick="submitOptions(this)">Confirm</button>
+          <p class="result"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="image/pexels-orlovamaria-4915835.jpg" alt="Flat White">
+      <div class="card-content">
+        <h3>Flat White</h3>
+        <p>Smooth blend of coffee and milk.</p>
+        <span class="price">$4.20</span>
+        <div class="options">
+          <label>Sugar:
+            <select class="sugar">
+              <option>No sugar</option>
+              <option>1 spoon</option>
+              <option>2 spoons</option>
+            </select>
+          </label><br><br>
+          <label>Milk:
+            <select class="milk">
+              <option>No milk</option>
+              <option>Low-fat</option>
+              <option>Full cream</option>
+            </select>
+          </label><br><br>
+          <button onclick="submitOptions(this)">Confirm</button>
+          <p class="result"></p>
+        </div>
+      </div>
+    </div> 
+        <div class="card">
+      <img src="image/ice.jpg" alt="Flat White">
+      <div class="card-content">
+        <h3>Flat White</h3>
+        <p>Smooth blend of coffee and milk.</p>
+        <span class="price">$4.20</span>
+        <div class="options">
+          <label>Sugar:
+            <select class="sugar">
+              <option>No sugar</option>
+              <option>1 spoon</option>
+              <option>2 spoons</option>
+            </select>
+          </label><br><br>
+          <label>Milk:
+            <select class="milk">
+              <option>No milk</option>
+              <option>Low-fat</option>
+              <option>Full cream</option>
+            </select>
+          </label><br><br>
+          <button onclick="submitOptions(this)">Confirm</button>
+          <p class="result"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="image/latte-coffee.jpg" alt="Irish Coffee">
+      <div class="card-content">
+        <h3>Irish Coffee</h3>
+        <p>Coffee with a splash of Irish cream.</p>
+        <span class="price">$5.00</span>
+        <div class="options">
+          <label>Sugar:
+            <select class="sugar">
+              <option>No sugar</option>
+              <option>1 spoon</option>
+              <option>2 spoons</option>
+            </select>
+          </label><br><br>
+          <label>Milk:
+            <select class="milk">
+              <option>No milk</option>
+              <option>Low-fat</option>
+              <option>Full cream</option>
+            </select>
+          </label><br><br>
+          <button onclick="submitOptions(this)">Confirm</button>
+          <p class="result"></p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+
+  
+
+  <footer>
+    <small>© <span id="year"></span> Coffee House. All rights reserved.</small>
+  </footer>
+
+
+    </section>
+    
+  </main>
+
+    
+  <script>
+    const PRODUCTS = [
+      {id:1, name:"Ethiopian Beans", desc:"Light citrusy flavor", price:240},
+      {id:2, name:"Colombian Espresso", desc:"Balanced chocolate notes", price:260},
+      {id:3, name:"Espresso Capsules", desc:"Compatible with Nespresso", price:190},
+      {id:4, name:"Manual Grinder", desc:"Steel blades, adjustable", price:650}
+    ];
+
+    const productGrid = document.getElementById('productGrid');
+    const cartPanel = document.getElementById('cartPanel');
+    const cartItemsEl = document.getElementById('cartItems');
+    const cartTotalEl = document.getElementById('cartTotal');
+    let state = { cart: {} };
+
+    const fmt = n => n.toLocaleString('en-EG') + ' EGP';
+
+    function saveCart(){
+      localStorage.setItem('COFFEE_CART', JSON.stringify(state.cart));
+      renderCart();
+    }
+
+    function productCard(p){
+      const el = document.createElement('div');
+      el.className = 'card';
+      el.innerHTML = `
+        <h3>${p.name}</h3>
+        <p>${p.desc}</p>
+        <div class="price">${fmt(p.price)}</div>
+        <button class="btn btn-primary">Add to Cart</button>
+      `;
+      el.querySelector('button').addEventListener('click', ()=>{
+        state.cart[p.id] = (state.cart[p.id]||0)+1;
+        saveCart();
+        openCart();
+      });
+      return el;
+    }
+
+    function renderProducts(){
+      productGrid.innerHTML='';
+      PRODUCTS.forEach(p=>productGrid.appendChild(productCard(p)));
+    }
+
+    function renderCart(){
+      const entries = Object.entries(state.cart);
+      if(!entries.length){ cartItemsEl.innerHTML='<p style="color:var(--muted); text-align:center; padding:20px 0">Your cart is empty</p>'; cartTotalEl.textContent='0 EGP'; return;}
+      cartItemsEl.innerHTML='';
+      let total=0;
+      entries.forEach(([id,qty])=>{
+        const p=PRODUCTS.find(x=>x.id==id);
+        total+=p.price*qty;
+        const item = document.createElement('div');
+        item.className='cart-item';
+        item.innerHTML=`<span>${p.name} x${qty}</span><span>${fmt(p.price*qty)}</span>`;
+        cartItemsEl.appendChild(item);
+      });
+      cartTotalEl.textContent=fmt(total);
+    }
+
+    function openCart(){cartPanel.classList.add('open');}
+    function closeCart(){cartPanel.classList.remove('open');}
+
+    document.getElementById('openCart').addEventListener('click', openCart);
+    document.getElementById('closeCart').addEventListener('click', closeCart);
+    document.getElementById('checkoutBtn').addEventListener('click',()=>{alert('Thank you for your order!');});
+    document.getElementById('contactEmail').addEventListener('click',()=>{window.location.href='mailto:yourmail@example.com?subject=Coffee%20Inquiry&body=Hello';});
+
+    renderProducts();
+    document.getElementById('year').textContent=new Date().getFullYear();
+   
+    function submitOptions(button) {
+      let card = button.closest(".card");
+      let sugar = card.querySelector(".sugar").value;
+      let milk = card.querySelector(".milk").value;
+      let result = card.querySelector(".result");
+
+      result.textContent = `You chose: ${sugar}, ${milk}`;
+    }
+ 
+  </script>
+</body>
+</html>
